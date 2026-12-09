@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
     {
         // TODO: Call SpawnEnemy() every spawnInterval seconds until the game is over.
         //       Hint: Use spawnTimer to count up the time that has passed, and reset it after each spawn.
+
     }
 
     /// <summary>

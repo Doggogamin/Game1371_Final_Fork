@@ -56,6 +56,7 @@ public class ThirdPersonController : MonoBehaviour
     private void Shoot()
     {
         // TODO: Spawn the projectilePrefab at the firePoint, facing the same way as the player.
+        GameObject projectileInstance = Instantiate(projectilePrefab);
     }
 
     /// <summary>
@@ -74,6 +75,7 @@ public class ThirdPersonController : MonoBehaviour
     private void Die()
     {
         // TODO: Mark the player as dead and tell the GameManager the player died.
+        IsDead();
     }
 
     public bool IsDead()
