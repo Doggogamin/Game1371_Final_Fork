@@ -24,6 +24,7 @@ public class Enemy : MonoBehaviour
 
         // TODO: Make the enemy face the target.
         //       Hint: Transform has a method that turns an object to look at a position.
+        transform.LookAt(target);
     }
 
     /// <summary>
@@ -32,6 +33,7 @@ public class Enemy : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         // TODO: Store newTarget so the enemy knows what to chase.
+        target = newTarget;
     }
 
     /// <summary>
@@ -40,6 +42,11 @@ public class Enemy : MonoBehaviour
     public void TakeHit(int amount)
     {
         // TODO: Lower health by amount and call Die() when it reaches zero or below.
+        health -= amount;
+        if(health <= 0)
+        {
+            Die();
+        }
     }
 
     /// <summary>
@@ -48,10 +55,12 @@ public class Enemy : MonoBehaviour
     private void Die()
     {
         // TODO: Spawn the coinPrefab where the enemy is, then destroy the enemy.
+        GameObject coinInstance = Instantiate(coinPrefab);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         // TODO: When the enemy touches the player, deal damage to the player and destroy the enemy without dropping a coin.
+        
     }
 }

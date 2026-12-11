@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 5484701747363669307}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -198,7 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
   speed: 5
   playerHealth: 100
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 2689225811851172296, guid: 55456b310fbf8424b8599f38c9dcc022, type: 3}
   firePoint: {fileID: 3807289331667784376}
 --- !u!54 &5484701747363669307
 Rigidbody:

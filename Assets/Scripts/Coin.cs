@@ -11,7 +11,7 @@ public class Coin : MonoBehaviour
 
     void Update()
     {
-        // TODO: Spin the coin around its y axis using the rotationSpeed variable.
+        transform.Rotate(0, rotationSpeed * Time.deltaTime, 0);
     }
 
     /// <summary>
@@ -20,6 +20,6 @@ public class Coin : MonoBehaviour
     public int GetValue()
     {
         // TODO: Return this coin's value instead of 0.
-        return 0;
+        return value;
     }
 }

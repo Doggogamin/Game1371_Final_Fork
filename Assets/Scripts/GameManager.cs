@@ -55,8 +55,12 @@ public class GameManager : MonoBehaviour
     public void AddScore(int value)
     {
         // TODO: Add value to the score and log it.
-
+        score += value;
         // TODO: Call WinGame() when the score reaches winScore.
+        if (score >= 50)
+        {
+            WinGame();
+        }
     }
 
     /// <summary>
@@ -66,8 +70,9 @@ public class GameManager : MonoBehaviour
     {
         // TODO: Spawn a random enemy from enemyPrefabs at a random spawn location.
         //       Hint: With ints, Random.Range never returns its max value, so the array's Length is safe to use.
-
+        GameObject enemyInstance = Instantiate(enemyPrefabs[Random.Range(0,2)], spawnLocations[Random.Range(0,spawnLocations.Length)]);
         // TODO: Set the new enemy's target to the player.
+        
     }
 
     /// <summary>

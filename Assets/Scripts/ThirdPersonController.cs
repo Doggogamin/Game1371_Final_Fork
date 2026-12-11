@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// <summary>
 /// The player. Moves with WASD / Arrow Keys, always faces the way it is moving,
@@ -38,16 +39,22 @@ public class ThirdPersonController : MonoBehaviour
     void Update()
     {
         // TODO: Stop the player from moving or shooting once they are dead.
-
+        
         // TODO: Move the player along the ground using the Move action and the speed variable.
         //       Hint: The Move action gives a Vector2. The ground is the x and z axes, not x and y.
         //       Hint: Move in world space so W always moves the same way on screen.
-
+        Vector2 moveInput = inputActions.Player.Move.ReadValue<Vector2>();
+        transform.Translate(Vector3.forward * speed * Time.deltaTime * moveInput.y);
+        transform.Translate(Vector3.right * speed * Time.deltaTime * moveInput.x);
         // TODO: Make the player face the direction they are moving.
         //       Hint: Only turn while a key is held, or the player snaps back to a default facing.
 
         // TODO: Call Shoot() when Space is pressed.
         //       Hint: Fire once per press, not every frame the key is held.
+        if (inputActions.Player.Attack.WasPressedThisFrame())
+        {
+            Shoot();
+        }
     }
 
     /// <summary>
@@ -56,7 +63,7 @@ public class ThirdPersonController : MonoBehaviour
     private void Shoot()
     {
         // TODO: Spawn the projectilePrefab at the firePoint, facing the same way as the player.
-        GameObject projectileInstance = Instantiate(projectilePrefab);
+        GameObject projectileInstance = Instantiate(projectilePrefab,firePoint.position,firePoint.rotation);
     }
 
     /// <summary>
@@ -65,8 +72,12 @@ public class ThirdPersonController : MonoBehaviour
     public void TakeDamage(int damage)
     {
         // TODO: Lower playerHealth by damage and log the new health.
-
-        // TODO: Call Die() when playerHealth reaches zero or below.
+        playerHealth -= damage;
+        
+        if (playerHealth <= 0)
+        {
+            Die();
+        }
     }
 
     /// <summary>
@@ -75,6 +86,7 @@ public class ThirdPersonController : MonoBehaviour
     private void Die()
     {
         // TODO: Mark the player as dead and tell the GameManager the player died.
+        OnDisable();
         IsDead();
     }
 
@@ -85,6 +97,10 @@ public class ThirdPersonController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // TODO: When the player walks into a coin, add its value to the GameManager's score and destroy the coin.
+        if (other.CompareTag("Coin"))
+        {
+            GameManager.GetInstance().AddScore(other.GetComponent<Coin>().GetValue());
+            Destroy(other.gameObject);
+        }
     }
 }

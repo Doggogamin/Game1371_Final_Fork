@@ -1170,7 +1170,7 @@ PrefabInstance:
     - target: {fileID: 3254635804113045279, guid: e25e98c248ea94c4995523327bb23709, type: 3}
       propertyPath: projectilePrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2689225811851172296, guid: 55456b310fbf8424b8599f38c9dcc022, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

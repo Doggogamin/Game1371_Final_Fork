@@ -16,18 +16,19 @@ public class Projectile : MonoBehaviour
         // TODO: Launch the projectile forward one time using its Rigidbody and the launchForce variable.
         //       Hint: AddForce takes a ForceMode. Pick one that sets the speed instantly
         //       instead of pushing gradually over time.
-
+        Rigidbody rb = GetComponent<Rigidbody>();
+        rb.AddForce(transform.forward * launchForce, ForceMode.Impulse);
         // TODO: Make the projectile ignore the player's collider.
         //       Hint: Physics has a method that turns off collisions between two specific colliders.
-
+        
         // TODO: Destroy the projectile once the lifetime variable runs out.
+        Destroy(gameObject,lifetime);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         // TODO: When the projectile hits an enemy, damage it using the damage variable.
         //       Hint: Coins use trigger colliders, so they never call OnCollisionEnter.
-
         // TODO: Destroy the projectile when it hits anything.
     }
 }
